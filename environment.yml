@@ -1,0 +1,12 @@
+name: Credit_Assessment
+channels:
+  - conda-forge
+dependencies:
+  - xgboost
+  - seaborn
+  - matplotlib
+  - pandas
+  - statsmodels
+  - scikit-learn
+  - ydata-profiling
+prefix: /Users/edmundzhou/miniforge3/envs/Credit_Assessment
