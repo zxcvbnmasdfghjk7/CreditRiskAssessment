@@ -9,4 +9,5 @@ dependencies:
   - statsmodels
   - scikit-learn
   - ydata-profiling
+  - python=3.12.12
 prefix: /Users/edmundzhou/miniforge3/envs/Credit_Assessment
