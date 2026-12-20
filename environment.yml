@@ -8,5 +8,11 @@ dependencies:
   - pandas
   - statsmodels
   - scikit-learn
-  - python=3.12.12
-prefix: /Users/edmundzhou/miniforge3/envs/Credit_Assessment
+  - ipykernel
+  - flake8
+  - pytest
+  - loguru
+  - typer
+  - duckdb
+  - nbautoexport
+prefix: /home/eddie/miniforge3/envs/Credit_Assessment
