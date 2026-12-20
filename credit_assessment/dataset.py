@@ -33,9 +33,15 @@ def process():
         # Load into memory
         duckdb.read_csv(DATA_RAW_DIR / "dataset.csv")
         
-    else:
+    else:  
         logger.error("Cannot find raw dataset.csv")
 
+def clean_dataset() -> pd.DataFrame:
+    if Path(DATA_PROCESSED_DIR / "dataset.csv").is_file(): 
+        return pd.read_csv(DATA_PROCESSED_DIR / "dataset.csv")
+    else:
+        logger.error("No processed dataset exist!")
+        return None;
 
 if __name__ == '__main__':
     app()
