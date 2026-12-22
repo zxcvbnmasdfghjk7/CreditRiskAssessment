@@ -27,6 +27,9 @@ df.describe()
 df
 
 
+df.describe()
+
+
 df.info()
 
 
