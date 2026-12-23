@@ -15,4 +15,5 @@ dependencies:
   - typer
   - duckdb
   - nbautoexport
+  - python=3.12.2
 prefix: /home/eddie/miniforge3/envs/Credit_Assessment
