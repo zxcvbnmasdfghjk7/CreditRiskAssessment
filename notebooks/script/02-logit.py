@@ -32,24 +32,13 @@ encoding = ColumnTransformer(
             ['No_Account', '<100', '100<=X<500', '500<=X<1000', '>=1000'], 
             ['Unemployed', '<1', '1<=X<4', '4<=X<7', '>=7'], 
             [1, 2, 3, 4], 
-            [1, 2, 3, 4]
-            ]), ['checking_status', 
-                 'savings_status', 
-                 'employment', 
-                 'installment_commitment', 
-                 'existing_credits']),
-        ('t2_onehot_encode', OneHotEncoder(sparse_output = False), ['credit_history', 
-                                                                    'purpose', 
-                                                                    'personal_status', 
-                                                                    'other_parties', 
-                                                                    'property_magnitude', 
-                                                                    'other_payment_plans', 
-                                                                    'housing', 
-                                                                    'job', 
-                                                                    'num_dependents', 
-                                                                    'own_telephone', 
-                                                                    'foreign_worker', 
-                                                                    'gender']), 
+            [1, 2, 3, 4]]), 
+                ['checking_status', 'savings_status', 'employment', 
+                 'installment_commitment', 'existing_credits']),
+        ('t2_onehot_encode', OneHotEncoder(sparse_output = False), 
+            ['credit_history', 'purpose', 'personal_status', 'other_parties', 
+                'property_magnitude', 'other_payment_plans', 'housing', 'job', 
+                    'num_dependents', 'own_telephone', 'foreign_worker', 'gender']), 
         ('t3_log_transform', FunctionTransformer(
                         func = np.log1p, 
                         inverse_func = np.expm1, 
@@ -60,7 +49,7 @@ encoding = ColumnTransformer(
 
 # Setup pipeline to prevent data leakage.
 pipeline = Pipeline([('encoding', encoding), 
-                    ('fitting', LogisticRegression(max_iter=500, random_state = 37281))])
+                    ('fitting', LogisticRegression(max_iter=1000, random_state = 37281))])
 
 
 # Split
